@@ -1,0 +1,11 @@
+{
+  "change_type": "edit_prompt",
+  "content": "Repair the reported Python function. Preserve the function name and signature.\nReturn exactly one fenced python block containing the complete replacement function.\nPrefer a small repair which preserves the issue's contract and existing behavior.\nRead the issue, source, and visible example carefully before writing the function.\nReview boundary conditions, value types, and the result order when relevant.\nPagination must return empty past the end. Convert timestamps with timezone to UTC.\nUse Decimal and ROUND_HALF_UP for money. Normalize names with NFC and casefold.\nKeep explicit None distinct from a missing key when combining settings.\nCheck that the repair addresses the cause in the report and preserves its other stated expectations.\nRaise ValueError for each input the issue says to reject, such as empty input, a nonpositive size or window, or a window longer than the input. Inputs the issue says to accept or return empty for must not raise.\n",
+  "edited_by_human": false,
+  "hypothesis": "v0 sửa đúng ví dụ được báo nhưng bỏ qua câu yêu cầu từ chối input không hợp lệ trong issue ('Reject empty input and nonpositive size'), nên không ném lỗi với input rỗng hoặc size <= 0. Cùng nguyên nhân xuất hiện ở moving_average:edge_window ('Reject a nonpositive window and a window longer than the input, including empty input'). Bài học cần có điều kiện vì issue paginate lại yêu cầu input rỗng trả list rỗng.",
+  "predicted_delta_pp": 15,
+  "predicted_token_change_pct": 12,
+  "target_cluster": "chunk:edge_empty",
+  "target_file": "system_prompt.md",
+  "used_example": false
+}
