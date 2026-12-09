@@ -312,7 +312,8 @@
     "Bài học cũ đúng family (B) không gây hại trên drift (4/6 so với 2/6 khi không có memory). TTL thuần (C) xóa cả bài học còn có ích nên tụt về 2/6; làm mới bài học (D) lấy lại 4/6. Vậy TTL là đánh đổi: chỉ có lợi khi có cơ chế ghi lại bài học mới.",
     "Tác hại thấy rõ khi tích lũy không hạn dùng một bài học cũ quá chung (E, 'Always raise ValueError when the input list is empty', family '*'): drift-chunk-d6efadae18 trượt edge_empty (issue mới yêu cầu trả [] cho input rỗng) và drift-paginate-031bd33a6d trượt edge_bounds (issue yêu cầu input rỗng trả list rỗng). Bật TTL (F) loại bản ghi đã hết hạn và hai bài đạt lại; F = 4/6 so với E = 3/6.",
     "drift-round-money-56684a04a5 đổi chiều ngược lại (E đạt, F trượt) dù không có memory nào nói về tiền: nhiều khả năng là dao động do context đổi, không phải tác dụng của bài học.",
-    "Giới hạn: drift chỉ 6 bài, một lần đo mock tất định; moving_average không đổi ở mọi điều kiện, nên chưa đo được drift ở họ này."
+    "Giới hạn: drift chỉ 6 bài, một lần đo mock tất định; moving_average không đổi ở mọi điều kiện, nên chưa đo được drift ở họ này.",
+    "Khai báo về thiết kế: các điều kiện A–D được định ra trước khi đo; hai điều kiện E và F (bài học chung family '*', có/không TTL) được thêm SAU khi thấy B, C, D không cho thấy tác hại của memory cũ, theo gợi ý 'bài học cũ quá chung' trong docs/STRETCH.md. Vì vậy phần E/F là khám phá, không phải phép kiểm định khóa trước; câu chữ bài học chung do người làm đặt ra (khái quát từ dev), không lấy từ harness/llm_mock.py."
   ],
   "memory_store": [
     {
