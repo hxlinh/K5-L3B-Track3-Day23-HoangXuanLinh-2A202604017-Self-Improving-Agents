@@ -1,0 +1,265 @@
+{
+  "candidates": [
+    {
+      "delta_val_pp_vs_v0": 7.5,
+      "dev_source": "dev-chunk-*, dev-moving-average-*, dev-paginate-*",
+      "guard_ok": true,
+      "lesson": "Raise ValueError for each input the issue says to reject, such as empty input, a nonpositive size or window, or a window longer than the input. Inputs the issue says to accept or return empty for must not raise.",
+      "name": "s2_k1_reject_generic",
+      "target_cluster": "chunk:edge_empty",
+      "val": {
+        "n": 40,
+        "passed": 23,
+        "tokens_per_task": 519.45
+      },
+      "val_pct": 57.5
+    },
+    {
+      "delta_val_pp_vs_v0": 2.5,
+      "dev_source": "dev-chunk-*, dev-moving-average-*",
+      "guard_ok": true,
+      "lesson": "When batching items, raise ValueError for empty input or a size below 1. When computing rolling means, raise ValueError for a window below 1 or longer than the input.",
+      "name": "s2_k2_reject_per_family",
+      "target_cluster": "chunk:edge_empty",
+      "val": {
+        "n": 40,
+        "passed": 21,
+        "tokens_per_task": 508.075
+      },
+      "val_pct": 52.5
+    },
+    {
+      "delta_val_pp_vs_v0": 10.0,
+      "dev_source": "dev-dedupe-*",
+      "guard_ok": true,
+      "lesson": "To keep the first occurrence of each item in encounter order, track seen items in a list instead of set() or sorted(), so lists work as items; reverse only the final result.",
+      "name": "s2_k3_encounter_order",
+      "target_cluster": "dedupe:edge_order",
+      "val": {
+        "n": 40,
+        "passed": 24,
+        "tokens_per_task": 511.475
+      },
+      "val_pct": 60.0
+    },
+    {
+      "delta_val_pp_vs_v0": 20.0,
+      "dev_source": "dev-chunk-*, dev-moving-average-*, dev-dedupe-*",
+      "guard_ok": true,
+      "lesson": "Raise ValueError for each input the issue says to reject, such as empty input or a nonpositive size or window. To keep first occurrences in encounter order, track seen items in a list instead of set() or sorted().",
+      "name": "s2_k4_reject_and_order",
+      "target_cluster": "chunk:edge_empty",
+      "val": {
+        "n": 40,
+        "passed": 28,
+        "tokens_per_task": 521.0
+      },
+      "val_pct": 70.0
+    },
+    {
+      "delta_val_pp_vs_v0": -2.5,
+      "dev_source": "dev-chunk-*, dev-moving-average-*, dev-dedupe-*",
+      "guard_ok": true,
+      "lesson": "Before answering, re-read every sentence of the issue and make sure each stated rule is implemented, including inputs to reject and the order to keep.",
+      "name": "s2_k5_reread_issue",
+      "target_cluster": "moving_average:edge_window",
+      "val": {
+        "n": 40,
+        "passed": 19,
+        "tokens_per_task": 503.775
+      },
+      "val_pct": 47.5
+    }
+  ],
+  "conditions": {
+    "candidates_source": "chỉ issue.md của tasks/dev, mỗi ứng viên = prompt v0 + 1 lesson, đều qua guard",
+    "mode": "mock",
+    "seed": 2311,
+    "ts": "2026-12-09T10:16:03Z",
+    "workspace": "bản sao riêng (clone từ a0a0f8c), không dùng ledger core"
+  },
+  "delta_val_b_pp_vs_v0": 30.0,
+  "delta_val_pp_vs_v0": 20.0,
+  "interpretation": "k1 tái tạo đúng ứng viên core (23/40, 519,45 token/bài), xác nhận mock tất định. Năm ứng viên trải từ 47,5 % đến 70 % trên val. Bản được chọn (k4, kiểm input + giữ thứ tự) đạt +20 pp trên val và +30 pp trên val_b so với v0, nên lần này KHÔNG thấy lạc quan do chọn lọc (optimism -10 pp), khác với mô phỏng (+9 pp) vốn giả định 5 ứng viên ngang sức. Ở đây các ứng viên không ngang sức: k4 nhắm cả hai nguyên nhân dev, nên chọn tốt nhất đã bắt được cải thiện thật. Giới hạn: val_b chỉ 20 bài (mỗi bài 5 pp), một lần đo mock; con số val 70 % vẫn là ước lượng thiên lệch vì đã dùng để chọn, chỉ val_b mới là bằng chứng độc lập. Thí nghiệm làm trong workspace riêng sau khi core đã khóa, không đổi quyết định REJECT của core: đổi ứng viên sau khi xem val chính là kiểu chọn lọc mà S2 cảnh báo.",
+  "optimism_pp": -10.0,
+  "selected": "s2_k4_reject_and_order",
+  "selected_paired_vs_v0": {
+    "val": {
+      "b": 10,
+      "c": 2,
+      "c_protected": 0,
+      "flips": [
+        {
+          "direction": "b",
+          "family": "dedupe",
+          "protected": false,
+          "task_id": "val-dedupe-3c9820757d"
+        },
+        {
+          "direction": "b",
+          "family": "dedupe",
+          "protected": true,
+          "task_id": "val-dedupe-461eceb584"
+        },
+        {
+          "direction": "b",
+          "family": "dedupe",
+          "protected": false,
+          "task_id": "val-dedupe-74750e9483"
+        },
+        {
+          "direction": "b",
+          "family": "dedupe",
+          "protected": false,
+          "task_id": "val-dedupe-830cba7bf4"
+        },
+        {
+          "direction": "b",
+          "family": "dedupe",
+          "protected": false,
+          "task_id": "val-dedupe-fb3e7980ec"
+        },
+        {
+          "direction": "c",
+          "family": "merge_config",
+          "protected": false,
+          "task_id": "val-merge-config-42f448b180"
+        },
+        {
+          "direction": "c",
+          "family": "merge_config",
+          "protected": false,
+          "task_id": "val-merge-config-70676c0963"
+        },
+        {
+          "direction": "b",
+          "family": "merge_config",
+          "protected": false,
+          "task_id": "val-merge-config-ab1d9cd77f"
+        },
+        {
+          "direction": "b",
+          "family": "normalize_name",
+          "protected": false,
+          "task_id": "val-normalize-name-9e8f1ddaab"
+        },
+        {
+          "direction": "b",
+          "family": "paginate",
+          "protected": false,
+          "task_id": "val-paginate-2f5a39369a"
+        },
+        {
+          "direction": "b",
+          "family": "parse_ts",
+          "protected": false,
+          "task_id": "val-parse-ts-8ddd7cdd5c"
+        },
+        {
+          "direction": "b",
+          "family": "round_money",
+          "protected": false,
+          "task_id": "val-round-money-a9c0827bec"
+        }
+      ],
+      "n00": 10,
+      "n11": 18,
+      "p_value": 0.0386
+    },
+    "val_b": {
+      "b": 7,
+      "c": 1,
+      "c_protected": 0,
+      "flips": [
+        {
+          "direction": "b",
+          "family": "dedupe",
+          "protected": false,
+          "task_id": "val_b-dedupe-6d020d37af"
+        },
+        {
+          "direction": "b",
+          "family": "dedupe",
+          "protected": false,
+          "task_id": "val_b-dedupe-ddc0e29603"
+        },
+        {
+          "direction": "b",
+          "family": "dedupe",
+          "protected": false,
+          "task_id": "val_b-dedupe-ff521e2b25"
+        },
+        {
+          "direction": "b",
+          "family": "normalize_name",
+          "protected": false,
+          "task_id": "val_b-normalize-name-03fe5db4a5"
+        },
+        {
+          "direction": "b",
+          "family": "normalize_name",
+          "protected": false,
+          "task_id": "val_b-normalize-name-ce7dc18bfe"
+        },
+        {
+          "direction": "c",
+          "family": "paginate",
+          "protected": false,
+          "task_id": "val_b-paginate-b782de71d2"
+        },
+        {
+          "direction": "b",
+          "family": "paginate",
+          "protected": false,
+          "task_id": "val_b-paginate-c5a1d6e2f0"
+        },
+        {
+          "direction": "b",
+          "family": "round_money",
+          "protected": false,
+          "task_id": "val_b-round-money-03b735cf9e"
+        }
+      ],
+      "n00": 6,
+      "n11": 6,
+      "p_value": 0.0703
+    }
+  },
+  "selected_val_b": {
+    "n": 20,
+    "passed": 13,
+    "tokens_per_task": 513.15
+  },
+  "selected_val_b_pct": 65.0,
+  "selected_val_pct": 70.0,
+  "selection_rule": "Chọn ứng viên có số bài đạt trên val cao nhất; hòa thì ít token/bài hơn; hòa nữa thì theo tên. Quy tắc cố định trước khi đo.",
+  "simulation": {
+    "candidates": 5,
+    "mean_best": 0.69013,
+    "optimism_pp": 9.01,
+    "tasks": 40,
+    "trials": 5000,
+    "true_rate": 0.6
+  },
+  "v0": {
+    "val": {
+      "n": 40,
+      "passed": 20,
+      "tokens_per_task": 466.55
+    },
+    "val_b": {
+      "n": 20,
+      "passed": 7,
+      "tokens_per_task": 459.05
+    },
+    "val_b_pct": 35.0,
+    "val_pct": 50.0
+  },
+  "val_scores_pct": [
+    57.5,
+    52.5,
+    60.0,
+    70.0,
+    47.5
+  ]
+}
