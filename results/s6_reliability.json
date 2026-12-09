@@ -1,0 +1,163 @@
+{
+  "conditions": {
+    "cache": "xóa .cache/llm trước mỗi lượt, run_id riêng mỗi lượt",
+    "configs": {
+      "v0": "versions/v0",
+      "v1_core": "ứng viên core đã khóa (candidates/v1)"
+    },
+    "mode": "mock",
+    "runs": 3,
+    "seed": 2311,
+    "split": "val (40 tác vụ)",
+    "workspace": "bản sao riêng, ledger core không đổi"
+  },
+  "drift_alerts": {
+    "alert_weeks": [
+      3,
+      4
+    ],
+    "series": [
+      {
+        "alert": false,
+        "rate": 0.94,
+        "week": 1
+      },
+      {
+        "alert": false,
+        "rate": 0.91,
+        "week": 2
+      },
+      {
+        "alert": true,
+        "rate": 0.84,
+        "week": 3
+      },
+      {
+        "alert": true,
+        "rate": 0.79,
+        "week": 4
+      }
+    ],
+    "threshold": 0.85
+  },
+  "interpretation": [
+    "Ở mock, cùng đầu vào luôn ra cùng kết quả: cả 3 lượt cho cùng đạt/trượt nên pass@3 = pass^3 = tỷ lệ đạt một lượt, không tác vụ nào đổi kết quả giữa các lượt. Xóa cache không đổi điều này vì mock tất định chứ không phải do cache.",
+    "Vì vậy ở mock, S6 chỉ kiểm được tính tái lập (cùng điều kiện ra cùng kết quả), chưa đo được độ ổn định thật của model. Muốn thấy pass@3 > pass^3 cần chạy live, mỗi lượt một workspace mới; số tham chiếu live trong BENCHMARK cho v0: pass@3 = 67,5 %, pass^3 = 65 %, 1 tác vụ đổi kết quả.",
+    "Ý nghĩa cho quyết định: với model không tất định, khoảng cách pass@3 − pass^3 là phần dao động giữa các lượt; nếu chênh lệch b − c gần ngưỡng (như core: b − c = 3, ngưỡng 4) thì một lần đo live có thể đổi quyết định, nên cần lặp lượt trước khi tin vào ACCEPT hay REJECT sát ngưỡng.",
+    "Chuỗi minh họa 94 → 91 → 84 → 79 % với ngưỡng 85 %: cảnh báo ở tuần 3 và 4. Cảnh báo theo ngưỡng tuyệt đối chỉ bật khi đã rơi xuống dưới 85 %; tuần 2 đã giảm 3 điểm nhưng chưa bị cảnh báo, nên nên theo dõi thêm độ dốc hoặc so với baseline."
+  ],
+  "reference_live_from_docs": {
+    "pass_all_3": 0.65,
+    "pass_at_3": 0.675,
+    "source": "docs/BENCHMARK.md, 3 lượt live Qwen3 Coder, v0 val",
+    "tasks_changing": 1
+  },
+  "reliability": {
+    "v0": {
+      "pass_all_3": 0.5,
+      "pass_at_3": 0.5,
+      "per_run_pass_rate": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "tasks_changing_between_runs": 0
+    },
+    "v1_core": {
+      "pass_all_3": 0.575,
+      "pass_at_3": 0.575,
+      "per_run_pass_rate": [
+        0.575,
+        0.575,
+        0.575
+      ],
+      "tasks_changing_between_runs": 0
+    }
+  },
+  "runs": [
+    {
+      "cache_cleared": true,
+      "cache_hits_in_run": 0,
+      "calls_in_run": 80,
+      "config": "v0",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "n": 40,
+      "passed": 20,
+      "run": 1,
+      "run_id": "stretch-val-c52c82502e624b18a8f1fbb1a522baaa",
+      "seed": 2311,
+      "ts": "2026-12-09T10:38:47Z"
+    },
+    {
+      "cache_cleared": true,
+      "cache_hits_in_run": 0,
+      "calls_in_run": 80,
+      "config": "v1_core",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "n": 40,
+      "passed": 23,
+      "run": 1,
+      "run_id": "stretch-val-55b36579c7bd4e21b78178f963305672",
+      "seed": 2311,
+      "ts": "2026-12-09T10:38:57Z"
+    },
+    {
+      "cache_cleared": true,
+      "cache_hits_in_run": 0,
+      "calls_in_run": 80,
+      "config": "v0",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "n": 40,
+      "passed": 20,
+      "run": 2,
+      "run_id": "stretch-val-732ea97a2e0344ad9628aae1e7f90e71",
+      "seed": 2311,
+      "ts": "2026-12-09T10:39:07Z"
+    },
+    {
+      "cache_cleared": true,
+      "cache_hits_in_run": 0,
+      "calls_in_run": 80,
+      "config": "v1_core",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "n": 40,
+      "passed": 23,
+      "run": 2,
+      "run_id": "stretch-val-e9b6799594ea483ba7fd63b99c2f6fbe",
+      "seed": 2311,
+      "ts": "2026-12-09T10:39:17Z"
+    },
+    {
+      "cache_cleared": true,
+      "cache_hits_in_run": 0,
+      "calls_in_run": 80,
+      "config": "v0",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "n": 40,
+      "passed": 20,
+      "run": 3,
+      "run_id": "stretch-val-9625881e9256422884b4bd78db232002",
+      "seed": 2311,
+      "ts": "2026-12-09T10:39:27Z"
+    },
+    {
+      "cache_cleared": true,
+      "cache_hits_in_run": 0,
+      "calls_in_run": 80,
+      "config": "v1_core",
+      "mode": "mock",
+      "model": "qwen/qwen3-coder-30b-a3b-instruct",
+      "n": 40,
+      "passed": 23,
+      "run": 3,
+      "run_id": "stretch-val-871c5a7f8759414e8e7157c6443cf864",
+      "seed": 2311,
+      "ts": "2026-12-09T10:39:36Z"
+    }
+  ]
+}
